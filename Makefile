@@ -199,7 +199,8 @@ Ignore += $(pardirs)
 ## change bottom rule new_pipeline -> ../pipeline
 
 ## Count number of bite events and number of suspected biters
-biteNumber.Rout: biteNumber.R new_pipeline/SD_dogs.incubation.Rout.csv
+# biteNumber.Rout: biteNumber.R new_pipeline/SD_dogs.incubation.Rout.csv
+biteNumber.Rout: biteNumber.R ../pipeline/SD_dogs.incubation.Rout.csv
 	$(pipeR)
 
 ######################################################################
