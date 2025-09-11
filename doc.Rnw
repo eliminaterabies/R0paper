@@ -14,6 +14,7 @@ We combined incidence data from historical outbreaks of canine rabies from aroun
 We improved on earlier estimates by choosing outbreak windows algorithmically; fitting \littler using a more appropriate statistical method that accounts for decreases through time; and incorporating uncertainty from both \littler and \G in our confidence intervals on \rzero. 
 Our \rzero estimates are larger than previous estimates, with wider confidence intervals. 
 %\kh{report some interpretation?} 
+\mli{I don't like the next sentence about vaccination.}
 These revised \rzero estimates suggest that a greater level of vaccination effort will be required to eliminate rabies than previously thought, but that the level of coverage required remains feasible.
 Our hybrid approach for estimating \rzero and its uncertainty is applicable to other disease systems where researchers estimate \rzero by combining data-based estimates of \littler and \G.
 %% \kh{You don't report in the abstract how weighting G by bites actually results in a larger estimate of G. Seems important and worth mentioning? or are you brushing over this to save it for the next paper?}
@@ -39,6 +40,7 @@ The basic reproductive number \rzero is defined as the expected number of second
 Estimates of \rzero for rabies have been made using various methods including direct estimates from infection histories, epidemic tree reconstruction, and epidemic curve methods. These \rzero estimates based on historical outbreaks of rabies that span a variety of regions and time periods have generally been surprisingly low, typically between 1 and 2 with narrow confidence intervals \citep{hampson2009transmission, kurosawa2017rise, kitala2002comparison}. 
 With such a low \rzero one might expect rabies to fade out due to a combination of behavioural control measures and stochastic fluctuations, even in the absence of vaccination.
 In contrast to diseases that have already been eradicated, but that have a large \rzero (e.g., rinderpest, with \rzero $\approx 4$ \citep{mariner2005model}), \rzero estimates for rabies suggest that control through vaccination should be relatively easy.
+\mli{The rinderpest example feels extra. Maybe delete?}
 
 % \rzero estimates for rabies using various methods (i.e., direct estimates from infection histories, epidemic tree reconstruction and have been consistently low, with narrow confidence intervals \citep{hampson2009transmission}.
 Here we revisit and explore why rabies, with its low \rzero, nonetheless persists in many countries around the world. 
