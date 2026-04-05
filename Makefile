@@ -193,8 +193,14 @@ pardirs += new_pipeline link
 hotdirs += $(pardirs)
 Ignore += $(pardirs)
 
+## In the pipeline repo
+## make datadir
+## make SD_dogs.incubation.Rout.csv
+## change bottom rule new_pipeline -> ../pipeline
+
 ## Count number of bite events and number of suspected biters
-biteNumber.Rout: biteNumber.R new_pipeline/SD_dogs.incubation.Rout.csv
+# biteNumber.Rout: biteNumber.R new_pipeline/SD_dogs.incubation.Rout.csv
+biteNumber.Rout: biteNumber.R ../pipeline/SD_dogs.incubation.Rout.csv
 	$(pipeR)
 
 ######################################################################

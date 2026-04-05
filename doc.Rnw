@@ -7,19 +7,16 @@ load("msvals.rda")
 
 % Please keep the Author Summary between 150 and 200 words
 %% current length not including comments: 197 words
-Rabies spread by domestic dogs continues to cause tens of thousands of human deaths every year in low- and middle-income countries. Nevertheless rabies is often neglected, perhaps because it has already been eliminated from high-income countries through dog vaccination.
-%% \mr{Maybe discuss neglect elsewhere; there are issues.} \mli{Rephrased a bit, not seeing a big issue in general.}
-Estimates of canine rabies's intrinsic reproductive number (\rzero), a metric of disease spread, from a wide range of times and locations are relatively low (values $<2$), with narrow confidence intervals. Given rabies's persistence, this consistently low and narrow range of estimates is surprising.
-We combined incidence data from historical outbreaks of canine rabies from around the world with in-depth contact-tracing data from Tanzania to investigate initial growth rates (\littler), generation-interval distributions (\G), and reproductive numbers (\rzero).
+Rabies spread by domestic dogs continues to cause tens of thousands of human deaths every year in low- and middle-income countries. 
+Nevertheless rabies is often neglected, perhaps because it has already been eliminated from high-income countries through effective routine dog vaccinations.
+Estimates of canine rabies's intrinsic reproductive number (\rzero), a metric of disease spread, from a wide range of times and locations are relatively low (values $<2$), with narrow confidence intervals. 
+Given rabies's persistence, this consistently low and narrow range of estimates is surprising.
+We combined incidence data from historical outbreaks of canine rabies from around the world with in-depth contact-tracing data from Tanzania to investigate initial growth rates (\littler), revised generation-interval distributions (\G) from \citep{hampson2015estimating}, and reproductive numbers (\rzero).
 We improved on earlier estimates by choosing outbreak windows algorithmically; fitting \littler using a more appropriate statistical method that accounts for decreases through time; and incorporating uncertainty from both \littler and \G in our confidence intervals on \rzero. 
-Our \rzero estimates are larger than previous estimates, with wider confidence intervals. 
-%\kh{report some interpretation?} 
-These revised \rzero estimates suggest that a greater level of vaccination effort will be required to eliminate rabies than previously thought, but that the level of coverage required remains feasible.
+Our \rzero estimates are larger than previous estimates, with wider confidence intervals but they remain considerably lower than other diseases that have been controlled. 
 Our hybrid approach for estimating \rzero and its uncertainty is applicable to other disease systems where researchers estimate \rzero by combining data-based estimates of \littler and \G.
-%% \kh{You don't report in the abstract how weighting G by bites actually results in a larger estimate of G. Seems important and worth mentioning? or are you brushing over this to save it for the next paper?}
-%% \kh{The revised G seems v important for other epi calculations, but makes surprisingly little difference to R0, whereas the logistic vs exponential seems to make a big difference - Fig5 - report in abstract?}
+The revised generation intervals \G is important for epidemological calculations and biological mechanisms, but makes surprisingly little difference to \rzero compared to estimation methods of \littler.
 
-% \linenumbers %% switch for line number
 
 \section*{Introduction}
 
@@ -27,20 +24,19 @@ Canine rabies, primarily spread by domestic dogs, is a vaccine-preventable disea
 \citep{taylor2017difficulties, minghui2018new}.
 Canine rabies has been eliminated from high-income countries by mass dog vaccination \citep{rupprecht2008can}.
 Despite the effectiveness of dog vaccination, rabies continues to cause many human deaths and large economic losses in LMICs due to the limited implementation of rabies control strategies \citep{hampson2015estimating}. 
-The past two decades have seen an increase in rabies control efforts, including dog vaccination campaigns and improvements in surveillance \citep{kwoba2019dog, mtema2016mobile, gibson2018one, mazeri2018barriers, wallace2015establishment}.
-The World Health Organization (WHO) and partners (OIE, FAO, GARC) joined forces to support LMICs in eliminating human deaths from dog-mediated rabies by 2030 \citep{minghui2018new, abela20162016}. Mass dog vaccination campaigns have begun in some LMICs and are being scaled up \citep{castillo2019socio, evans2019implementation}.
+The past three decades have seen an increase in rabies control efforts, including dog vaccination campaigns and improvements in surveillance \citep{kwoba2019dog, mtema2016mobile, gibson2018one, mazeri2018barriers, wallace2015establishment}.
+The World Health Organization (WHO) and partners (Office International des Epizooties (OIE), The Food and Agriculture Organization of the United Nations (FAO), Global Alliance for Rabies Control (GARC)) joined forces to support LMICs in eliminating human deaths from dog-mediated rabies by 2030 \citep{minghui2018new, abela20162016}. 
+Mass dog vaccination campaigns have begun in some LMICs and are being scaled up \citep{castillo2019socio, evans2019implementation}.
 However, the emergence of SARS-CoV-2 pandemic disrupted rabies control and elimination efforts \citep{nadal2022impact}.
-As the SARS-CoV-2 pandemic is transitioning out of global emergency, rabies control programmes are resuming.
-% https://www.who.int/news-room/fact-sheets/detail/rabies
+As the SARS-CoV-2 pandemic transitioned out of global emergency, rabies control programmes are resuming.
 An understanding of rabies epidemiology --- in particular, reliable estimates of the basic reproductive number (\rzero), a quantitative measure of disease spread that is often used to guide vaccination strategies --- could inform rabies control efforts.
 
 The basic reproductive number \rzero is defined as the expected number of secondary cases generated from each primary case in a fully susceptible population \citep{macdonald1952analysis}.
-% KH edited below to split lengthy sentence
-Estimates of \rzero for rabies have been made using various methods including direct estimates from infection histories, epidemic tree reconstruction, and epidemic curve methods. These \rzero estimates based on historical outbreaks of rabies that span a variety of regions and time periods have generally been surprisingly low, typically between 1 and 2 with narrow confidence intervals \citep{hampson2009transmission, kurosawa2017rise, kitala2002comparison}. 
+Estimates of \rzero for rabies have been made using various methods including direct estimates from infection histories, epidemic tree reconstruction, and epidemic curve methods. 
+These \rzero estimates based on historical outbreaks of rabies that span a variety of regions and time periods have generally been surprisingly low, typically between 1 and 2 with narrow confidence intervals \citep{hampson2009transmission, kurosawa2017rise, kitala2002comparison}. 
 With such a low \rzero one might expect rabies to fade out due to a combination of behavioural control measures and stochastic fluctuations, even in the absence of vaccination.
 In contrast to diseases that have already been eradicated, but that have a large \rzero (e.g., rinderpest, with \rzero $\approx 4$ \citep{mariner2005model}), \rzero estimates for rabies suggest that control through vaccination should be relatively easy.
 
-% \rzero estimates for rabies using various methods (i.e., direct estimates from infection histories, epidemic tree reconstruction and have been consistently low, with narrow confidence intervals \citep{hampson2009transmission}.
 Here we revisit and explore why rabies, with its low \rzero, nonetheless persists in many countries around the world. 
 Such persistence suggests that rabies's potential for spread, and therefore the difficulty of rabies control, may have been underestimated. 
 In this paper, we combine information derived from epidemic curves with a high-resolution contact tracing data set that provides large numbers of observed generation intervals (which is rare for infectious disease studies) to estimate \rzero.
@@ -70,17 +66,17 @@ However, growth rates estimated from an exponential model can be biased downward
 Here we used logistic rather than exponential curves to more robustly estimate \littler \citep{ma2014estimating, chowell2017fitting}.
 
 %\mr{code-formatted variable names may be alienating, maybe describe in more conventional terms with either just words, or mathy variable names?}
-We selected fitting windows algorithmically for each outbreak as follows: (1) we break each time series into “phases”: a new phase starts after a peak with a height of at least \code{minPeak} (\code{\Sexpr{minPeak}} for this MS) cases, followed by a proportional decline in cases of at least \code{declineRatio} (\code{\Sexpr{declineRatio}}); (2) In each phase, we identify a prospective fitting window starting after the last observation of 0 cases and extending one observation past the highest value in the phase (unless the highest value is itself the last observation); (3) we then fit our model to the cases in the fitting window if (and only if) it has a peak of at least \code{minPeak} cases, a length of at least \code{minLength} (\code{\Sexpr{minLength}}) observations, and a ratio of at least \code{minClimb} (\code{\Sexpr{minClimb}}) between the highest and lowest observations. We tried a handful of parameter combinations before settling on a final set during an expert consultation. These explorations are detailed in our code repository.
+We selected fitting windows algorithmically for each outbreak as follows: (1) we break each time series into “phases”: a new phase starts after a peak with a height of at least \code{minPeak} \code{\Sexpr{minPeak}} cases, followed by a proportional decline in cases of at least \code{declineRatio} (\code{\Sexpr{declineRatio}}); (2) In each phase, we identify a prospective fitting window starting after the last observation of 0 cases and extending one observation past the highest value in the phase (unless the highest value is itself the last observation); (3) we then fit our model to the cases in the fitting window if (and only if) it has a peak of at least \code{minPeak} cases, a length of at least \code{minLength} (\code{\Sexpr{minLength}}) observations, and a ratio of at least \code{minClimb} (\code{\Sexpr{minClimb}}) between the highest and lowest observations. We tried a handful of parameter combinations before settling on a final set during an expert consultation. These explorations are detailed in our code repository.
 
 \subsection*{Observed Generation intervals}
 
 An earlier rabies study constructed generation intervals by summing two quantities: a latent period (the time from infection to infectiousness), and a wait time (time from infectiousness to transmission) \citep{hampson2009transmission}.
-Since clinical signs and infectiousness appear at nearly the same time in rabies, the incubation period (the time from infection to clinical signs) is routinely used as a proxy for the latent period.
+Since clinical signs and infectiousness appear at nearly the same time in rabies, the incubation period (the time from infection to clinical signs) is routinely used as a proxy for the latent period and the serial interval (time between successive clinical signs) is often used as a proxy for generation intervals.
 \citeauthor{hampson2009transmission} randomly and independently resampled latent (really, incubation) periods and infectious periods from empirically observed distributions \citep{hampson2009transmission}, and then sampled waiting times uniformly from the selected infection periods.
 
 However, constructing \G values by summing independently resampled values of incubation and infectious periods accounts neither for the possibility of multiple transmissions from the same individual, nor for correlations between time distributions and biting behaviour.
 \fref{intervals} illustrates the generation intervals of a single transmission event from a rabid animal (comprising a single incubation period plus a waiting time) and multiple transmission events from a rabid animal (comprising a single incubation period and three waiting times).
-%% \kh{Serial-interval terminology used below (only time in ms). But I think this is somewhat confusing. Can you add a clause explaining what the SI is and how it differs from G to help the reader?}
+The generation intervals differs from the serial interval by the incubation period; \G uses the incubation period of the infector whereas serial interval doesn't.
 In cases where transmission links are not directly observed, one should consider reweighting incubation-period observations to account for unequal transmission from different infectors. In our case, we can account for these effects directly by relying on generation intervals observed through contact tracing.
 
 \begin{center}
@@ -112,8 +108,7 @@ We used data from December 2002 -- November 2022, from an ongoing contact tracin
 The data set contains \Sexpr{biteEvents} domestic dog recorded events (i.e., domestic dogs bitten by an animal), and \Sexpr{suspectedNum} suspected rabid dogs in the Serengeti District of northern Tanzania.
 Transmission events were documented through retrospective interviews with witnesses, applying diagnostic epidemiological and clinical criteria from the six-step method \citep{tepsumethanon2005six}.
 Each dog was given a unique identifier, and date of the bite and clinical signs were recorded if applicable and available.
-We restricted our analysis to domestic dog transmissions (i.e., dog to dog) \mli{x linked transmissions and of those yy are biters and non-biters}.
-, and obtained \Sexpr{GIcount} directly observed generation intervals (i.e. both biter and secondary case have ``time bitten" records).
+We restricted our analysis to domestic dog transmissions (i.e., dog to dog) and obtained \Sexpr{GIcount} directly observed generation intervals (i.e. both biter and secondary case have ``time bitten" records).
 There were four observed dogs with multiple exposures (i.e., bitten by different identified biters), generating extra generation intervals, but it is unclear which transmission event transmitted rabies to these dogs.
 For simplicity, we omitted these four dogs and their generation intervals from our analysis.
 
@@ -139,7 +134,7 @@ Finally, we use the 2.5, 50,  and 97.5 percentiles of the distribution of \rzero
 \includegraphics[page=1,scale=0.7]{intervalPlots.Rout.pdf}
 \caption{\textbf{Time intervals and biting empirical distributions from contact tracing data.}
 %\mr{replace caption with a description of the takehome point of the figure?}
-Panel A is the distribution of observed incubation periods. Panel B is the distribution of incubation periods weighted by each dog's biting frequency (Panel C). The weighted distribution corresponds to the contribution of incubation periods to generation intervals (Panel D).
+Panel A is the distribution of all the observed incubation periods. Panel B is the distribution of incubation periods weighted by each dog's biting frequency (Panel C). The weighted distribution corresponds to the contribution of incubation periods to generation intervals (Panel D).
 Black vertical lines show the means of each time-interval distribution; red vertical lines show the mean incubation period and generation interval (22.3 and 24.9 days, respectively) reported by \cite{hampson2009transmission}.
 }
 \flabel{GISI}
@@ -217,8 +212,9 @@ Combining the two corrections (in \littler and \G) boosts the \rzero estimates e
 
 \section*{Discussion}
 
-Our study helps to explain why rabies persists despite estimates of \rzero from historical outbreaks being consistently low, by showing that revised higher estimates are compatible with historical outbreak data.
+Our study helps identify rabies \rzero estimates that was not previously known, by showing that revised higher estimates are compatible with historical outbreak data.
 Here, we reanalyzed historical rabies epidemics with improved model assumptions and uncertainty propagation, showing that historical estimates of \rzero were downward biased and overconfident.
+However, it does not explain why rabies persists.
 
 The basic reproductive number, \rzero, is commonly used to summarize the risk of infectious disease and to inform control measures. Here, we used a relatively simple approach to estimating \rzero by combining initial growth rate (\littler) estimates from incidence data and generation intervals from contact tracing data.
 By assuming rabies generation intervals are similar across time and space, this method allows us to combine generation intervals from the detailed Tanzania contact tracing data with growth rates estimated from incidence data from various regions across the globe. 
@@ -226,13 +222,18 @@ We improved on earlier work by correcting for curbed epidemic growth when estima
 
 Estimates of \rzero are strongly affected by estimates of the growth rate during the initial phase of the epidemic.
 The logistic model gives a better approximation of the initial phase of the epidemic resulting in a larger estimate of \littler compared to the exponential model \citep{ma2014estimating}.
-Our estimates of \littler account for observation error (measurements may not perfectly match reality), but not for process error (the fundamental stochasticity of the system itself). Thus we may still be underestimating the uncertainty in \littler, and hence in \rzero \citep{king2015avoidable}. Likewise, our approach may overestimate \rzero since epidemic growth models can only be applied to distinct outbreaks rather than to stuttering transmission chains that are typical for diseases with low \rzero like rabies.
+Our estimates of \littler account for observation error (measurements may not perfectly match reality), but not for process error (the fundamental stochasticity of the system itself). 
+Thus we may still be underestimating the uncertainty in \littler, and hence in \rzero \citep{king2015avoidable}. Likewise, our approach may overestimate \rzero since epidemic growth models can only be applied to distinct outbreaks rather than to stuttering transmission chains that are typical for diseases with low \rzero like rabies.
 Our approach also does not account for uncertainties that arise from choices about window selection, including which “phases” of outbreaks are included at all.
 
-Re-analysis of these data also allowed us to identify an overlooked fact about rabies generation intervals: observed generation intervals are longer, on average, than intervals constructed by naively adding incubation periods and waiting times, because of within-individual correlations in time distributions and biting behaviour. The unexpected importance of these correlations could have implications for other infectious disease analyses that depend on the generation interval, as such correlations can bias the estimation of generation intervals, as shown in this study. Further investigation of how these correlations affect the overall dynamics of rabies is warranted.
+Re-analysis of these data also allowed us to identify an overlooked fact about rabies generation intervals: observed generation intervals are longer, on average, than intervals constructed by naively adding incubation periods and waiting times, because of within-individual correlations in time distributions and biting behaviour. 
+The unexpected importance of these correlations could have implications for other infectious disease analyses that depend on the generation interval, as such correlations can bias the estimation of generation intervals, as shown in this study. Further investigation of how these correlations affect the overall dynamics of rabies is warranted.
+However, this is biologically interesting and important mechanistically for interval construction, but had smaller effect in the estimation of \rzero compared the the logistic model estimation of \littler instead of the exponential.
 
 In any case, our estimates suggest that the \rzero of rabies is larger, and more uncertain, than previously estimated.
-This finding may explain some of the formerly unexplained variations in the success of rabies-control programs (e.g., low levels of coverage (30–50\%) have succeeded in some settings while high coverage 75\% was insufficient to control rabies in others \citep{eng1993urban}). Nonetheless, our revised \rzero estimates still suggest that coverage required to control rabies should be feasible even in settings where \rzero is relatively high and that this should not be abarrier to initiating large-scale dog vaccination required for elimination.
+This finding may explain some of the formerly unexplained variations in the success of rabies-control programs (e.g., low levels of coverage (30–50\%) have succeeded in some settings while high coverage 75\% was insufficient to control rabies in others \citep{eng1993urban}). 
+Nonetheless, our revised \rzero estimates still suggest that coverage required to control rabies should be feasible even in settings where \rzero is relatively high and that this should not be abarrier to initiating large-scale dog vaccination required for elimination.
+Although our \rzero estimates are perhaps higher than previously thought, they remain considerably lower than other diseases that have been controlled. 
 
 While our primary goal was to understand why estimates of rabies \rzero were small with narrow confidence intervals, our analysis also revealed an interesting biological process through the lens of generation intervals from contact tracing data: the need to account for biting behaviour in the incubation period distribution, in order to match the generation interval distribution.
  
