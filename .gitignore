@@ -28,11 +28,9 @@ Rplots.pdf
 draft.pdf
 knitr.pdf
 makestuff/style.pdf
-texknit/doc.pdf
 draft.out
 knitr.out
 makestuff/style.out
-texknit/doc.out
 *.biblog
 *.log
 *.aux
