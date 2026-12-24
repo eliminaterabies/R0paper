@@ -43,7 +43,7 @@ texknit/doc.tex: delphi.pars.rda msvals.rda | texknit
 ## texknit/doc.tex.mk: makestuff/texj.pl
 
 ## Manually declare tex-file dependencies and mystery figure dependencies
-draft.texdeps.mk: texknit/doc.texdeps.mk intervalPlots.Rout rplot_combo.Rout | pipeline
+draft.texdeps.mk: texknit/doc.texdeps.mk intervalPlots.Rout rplot_combo.Rout
 
 Ignore += pipeline
 pipeline:
@@ -178,14 +178,12 @@ monthly.Rout: monthly.R public_data/R0rabiesdataMonthly.csv public_data/monthlyT
 ## public_data is cribbed from the egfR0 repo
 ## These are tailored output files that we can share
 
-
 Sources += msvals.md
 Sources += public_data/*.rd*
-msvals.Rout: msvals.R biteNumber.rda slow/egf_R0.rda public_data/intervals.rda public_data/linked.rda simparams.rda
+msvals.Rout: msvals.R outputs/biteNumber.rda slow/egf_R0.rda public_data/intervals.rda public_data/linked.rda simparams.rda
 	$(pipeR)
 
 ## bitten biteDist.rds
-
 
 ######################################################################
 
@@ -196,7 +194,7 @@ msvals.Rout: msvals.R biteNumber.rda slow/egf_R0.rda public_data/intervals.rda p
 
 ######################################################################
 
-pardirs += new_pipeline link
+pardirs += pipeline link
 hotdirs += $(pardirs)
 Ignore += $(pardirs)
 

@@ -3,7 +3,7 @@ target.mk
 draft.pdf.final.pdf
 pipeline
 texknit
-new_pipeline
+pipeline
 link
 makestuff
 *.checkfile
@@ -28,10 +28,14 @@ Rplots.pdf
 *.force.pdf
 draft.pdf
 knitr.pdf
+dotdir/draft.pdf
+dotdir/knitr.pdf
 makestuff/style.pdf
 texknit/doc.pdf
 draft.out
 knitr.out
+dotdir/draft.out
+dotdir/knitr.out
 makestuff/style.out
 texknit/doc.out
 *.biblog
