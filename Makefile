@@ -15,6 +15,8 @@ Ignore = target.mk
 
 vim_session:
 	bash -ic "vmt"
+	
+Sources = Makefile .gitignore
 
 ######################################################################
 
@@ -42,6 +44,12 @@ texknit/doc.tex: delphi.pars.rda msvals.rda | texknit
 
 ## Manually declare tex-file dependencies
 draft.texdeps.mk: texknit/doc.texdeps.mk
+
+## 
+pipeline:
+	ln -s ../TZpipeline $@ || ln -s ../pipeline $@ \
+	|| git clone https://github.com/eliminaterabies/pipeline $@
+
 
 ######################################################################
 ## TODO: fancify and export both of these recipe lines ☺
@@ -174,7 +182,7 @@ monthly.Rout: monthly.R public_data/R0rabiesdataMonthly.csv public_data/monthlyT
 
 Sources += msvals.md
 Sources += public_data/*.rd*
-msvals.Rout: msvals.R biteNumber.rda slow/egf_R0.rda public_data/intervals.rda link/linked.rda simparams.rda
+msvals.Rout: msvals.R biteNumber.rda slow/egf_R0.rda public_data/intervals.rda public_data/linked.rda simparams.rda
 	$(pipeR)
 
 ## bitten biteDist.rds
@@ -196,11 +204,10 @@ Ignore += $(pardirs)
 ## In the pipeline repo
 ## make datadir
 ## make SD_dogs.incubation.Rout.csv
-## change bottom rule new_pipeline -> ../pipeline
 
 ## Count number of bite events and number of suspected biters
-# biteNumber.Rout: biteNumber.R new_pipeline/SD_dogs.incubation.Rout.csv
-biteNumber.Rout: biteNumber.R ../pipeline/SD_dogs.incubation.Rout.csv
+## These data are not yet public, but code to make them is
+biteNumber.Rout: biteNumber.R pipeline/SD_dogs.incubation.Rout.csv
 	$(pipeR)
 
 ######################################################################
@@ -236,7 +243,7 @@ pipeRimplicit += egf_rplot
 ## logistic.rplot.Rout:
 %.rplot.Rout: rplot.R %.egf_single.rds
 	$(pipeR)
-
+## Did not pipe through to here! 2026 Dec 24 (Thu)
 rplot_combo.Rout: rplot_combo.R exp.egf_single.rds logistic.egf_single.rds public_data/series.tsv
 	$(pipeR)
 
@@ -279,7 +286,7 @@ version.Rout: version.R
 
 ######################################################################
 
-
+## 2026 Dec 24 (Thu) Did not pipe through to here!
 intervalPlots.Rout: intervalPlots.R public_data/intervals.rda 
 	$(pipeR)
 
@@ -291,7 +298,6 @@ intervalStats.Rout: intervalStats.R public_data/intervals.rda
 
 ### Makestuff
 
-Sources += Makefile .gitignore
 Sources += notes.md README.md
 
 Ignore += makestuff
