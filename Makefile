@@ -45,11 +45,10 @@ texknit/doc.tex: delphi.pars.rda msvals.rda | texknit
 ## Manually declare tex-file dependencies
 draft.texdeps.mk: texknit/doc.texdeps.mk
 
-## 
+Ignore += pipeline
 pipeline:
 	ln -s ../TZpipeline $@ || ln -s ../pipeline $@ \
 	|| git clone https://github.com/eliminaterabies/pipeline $@
-
 
 ######################################################################
 ## TODO: fancify and export both of these recipe lines ☺
