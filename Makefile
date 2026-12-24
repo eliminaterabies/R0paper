@@ -43,7 +43,7 @@ texknit/doc.tex: delphi.pars.rda msvals.rda | texknit
 ## texknit/doc.tex.mk: makestuff/texj.pl
 
 ## Manually declare tex-file dependencies and mystery figure dependencies
-draft.texdeps.mk: texknit/doc.texdeps.mk intervalPlots.Rout rplot_combo.Rout
+draft.texdeps.mk: texknit/doc.texdeps.mk intervalPlots.Rout rplot_combo.Rout | pipeline
 
 Ignore += pipeline
 pipeline:
