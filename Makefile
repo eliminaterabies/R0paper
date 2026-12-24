@@ -194,6 +194,7 @@ msvals.Rout: msvals.R outputs/biteNumber.rda slow/egf_R0.rda public_data/interva
 
 ######################################################################
 
+## There's a recipe clash here ...
 pardirs += pipeline link
 hotdirs += $(pardirs)
 Ignore += $(pardirs)
