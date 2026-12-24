@@ -2,6 +2,8 @@
 
 MAKE seems to work, what is stopping us from submitting?
 
+Should MLi start putting this in PLoS NTD template?
+
 2024 Oct 02 (Wed)
 =================
 
